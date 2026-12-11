@@ -1,0 +1,80 @@
+/* 흰 바탕, 검은 글씨, 장식 없는 텍스트 중심 레이아웃 */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a { color: #000; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+hr { border: 0; border-top: 1px solid #000; margin: 28px 0; }
+
+.wrap {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 640px);
+  gap: 60px;
+  padding: 32px 32px 80px;
+}
+
+/* 왼쪽 목록 */
+.index { position: sticky; top: 32px; align-self: start; font-size: 14px; }
+.index .site-title { margin: 0 0 20px; font-weight: 600; }
+.index ul { list-style: none; margin: 0; padding: 0; }
+.index li { margin: 0 0 2px; }
+.index li.current { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 본문 */
+main h1 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.meta { margin: 0; color: #000; }
+.small { font-size: 13px; }
+.intro { margin: 0; }
+
+/* 첫 화면 */
+.home { position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 520px; }
+.person {
+  position: absolute; left: var(--x); top: var(--y);
+  font-size: 17px; white-space: nowrap;
+}
+
+.people { list-style: none; margin: 0; padding: 0; }
+.people li { border-bottom: 1px solid #000; }
+.people li:first-child { border-top: 1px solid #000; }
+.people a { display: flex; justify-content: space-between; padding: 12px 0; }
+.people a:hover { text-decoration: none; }
+.people a:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+.people .sub { font-size: 13px; }
+.people + hr { margin-top: 40px; }
+
+.map { margin: 28px 0 0; }
+.map img { display: block; width: 100%; height: auto; }
+
+.turn { display: grid; grid-template-columns: 72px 1fr; gap: 16px; margin: 0 0 14px; }
+.turn .who { font-size: 13px; padding-top: 1px; }
+.turn .said { margin: 0; }
+.turn.owner .who { font-weight: 600; }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+
+/* 휴대폰: QR로 들어오는 화면 — 본문 먼저, 목록은 아래로 */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .home { min-height: 560px; }
+  .person { font-size: 18px; left: calc(var(--x) * 0.8); }
+  /* 휴대폰: 인물 목록은 위에 한 줄로, 사연은 바로 아래 */
+  .wrap { display: block; padding: 20px 20px 56px; }
+  .index { position: static; border-bottom: 1px solid #000; padding-bottom: 14px; margin-bottom: 28px; }
+  .index .site-title { margin-bottom: 10px; }
+  .index ul { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .turn { grid-template-columns: 1fr; gap: 0; margin-bottom: 18px; }
+  .pager { flex-direction: column; }
+}
